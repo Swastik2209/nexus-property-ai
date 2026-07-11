@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ManageAI — AI Property Management Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--font-display:'Cormorant Garamond',serif;--font-body:'DM Sans',sans-serif;--bg:#0B0B0F;--bg2:#111118;--bg3:#1A1A24;--accent:#C9A84C;--accent2:#E8C967;--text:#F5F2EC;--text2:#A8A098;--text3:#6E6560;--border:rgba(255,255,255,0.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7}
+.optional-navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;border-bottom:1px solid var(--border);background:rgba(11,11,15,0.8);backdrop-filter:blur(20px)}
+.nav-container{max-width:1200px;margin:0 auto;padding:0 40px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--text);text-decoration:none}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color 0.3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:var(--accent);color:var(--bg)!important;padding:10px 24px;border-radius:8px;font-weight:600!important}
+.hero-section{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:80px}
+.hero-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 30% 50%,rgba(201,168,76,0.08) 0%,transparent 60%);pointer-events:none}
+.wide-container{max-width:1200px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-tag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.05;margin-bottom:20px}
+.hero-title .gold{color:var(--accent)}
+.hero-sub{font-size:1.1rem;color:var(--text2);max-width:500px;margin-bottom:32px}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--bg);padding:16px 40px;border-radius:10px;font-weight:600;text-decoration:none;transition:all 0.3s}
+.hero-cta:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,0.3)}
+.section{padding:100px 40px;max-width:1200px;margin:0 auto}
+.section-tag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:16px}
+.section-sub{color:var(--text2);font-size:1.1rem;max-width:600px;margin-bottom:48px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:32px;transition:all 0.4s}
+.feature-card:hover{border-color:rgba(201,168,76,0.3);transform:translateY(-4px)}
+.feature-card .icon{font-size:2rem;margin-bottom:16px}
+.feature-card h3{font-family:var(--font-display);font-size:1.3rem;font-weight:600;margin-bottom:8px}
+.feature-card p{color:var(--text2);font-size:0.9rem}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.price-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:40px;text-align:center}
+.price-card.featured{border-color:var(--accent);box-shadow:0 0 60px rgba(201,168,76,0.1)}
+.price-card .badge{display:inline-block;background:var(--accent);color:var(--bg);padding:4px 16px;border-radius:20px;font-size:0.75rem;font-weight:600;margin-bottom:16px}
+.price-card h3{font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:8px}
+.price-card .price{font-family:var(--font-display);font-size:2.5rem;font-weight:700;color:var(--accent);margin:16px 0}
+.price-card .price span{font-size:1rem;color:var(--text3)}
+.price-card ul{list-style:none;margin:24px 0;text-align:left}
+.price-card ul li{padding:8px 0;color:var(--text2);font-size:0.9rem;border-bottom:1px solid var(--border)}
+.price-card ul li::before{content:'✓ ';color:var(--accent);font-weight:700}
+.price-btn{display:block;width:100%;padding:14px;background:var(--accent);color:var(--bg);border:none;border-radius:10px;font-weight:600;font-size:0.95rem;cursor:pointer;text-decoration:none;text-align:center}
+.price-btn.outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.cta-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:100px 40px;text-align:center}
+.cta-section h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:16px}
+.cta-section p{color:var(--text2);margin-bottom:32px}
+footer{background:var(--bg);border-top:1px solid var(--border);padding:40px;text-align:center;color:var(--text3);font-size:0.8rem}
+</style></head><body>
+
+<nav class="optional-navbar"><div class="nav-container">
+<a href="#" class="nav-logo">ManageAI</a>
+<ul class="nav-links">
+<li><a href="#features">Features</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="https://t.me/AutoMarketing2209Bot" class="nav-cta">Book Demo</a></li>
+</ul></div></nav>
+
+<section class="hero-section"><div class="wide-container">
+<div>
+<div class="hero-tag">AI PROPERTY MANAGEMENT PLATFORM</div>
+<h1 class="hero-title">Manage Properties <span class='gold'>Autonomously.</span></h1>
+<p class="hero-sub">AI that handles tenant screening, maintenance, rent collection, and communication. For portfolios of 50+ units.</p>
+<a href="https://t.me/AutoMarketing2209Bot" class="hero-cta">Book a Demo →</a>
+</div>
+<div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:40px;text-align:center">
+<div style="font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--accent)">$100K+</div>
+<div style="color:var(--text3);font-size:0.85rem;margin-top:8px">Average client revenue impact</div>
+<div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left">
+<div style="background:var(--bg3);padding:16px;border-radius:12px"><div style="color:var(--accent);font-weight:700">40+</div><div style="color:var(--text3);font-size:0.8rem">Hours saved/week</div></div>
+<div style="background:var(--bg3);padding:16px;border-radius:12px"><div style="color:var(--accent);font-weight:700">24/7</div><div style="color:var(--text3);font-size:0.8rem">AI availability</div></div>
+<div style="background:var(--bg3);padding:16px;border-radius:12px"><div style="color:var(--accent);font-weight:700">99.9%</div><div style="color:var(--text3);font-size:0.8rem">Uptime SLA</div></div>
+<div style="background:var(--bg3);padding:16px;border-radius:12px"><div style="color:var(--accent);font-weight:700">SOC2</div><div style="color:var(--text3);font-size:0.8rem">Certified</div></div>
+</div></div></div></section>
+
+<div class="section" id="features">
+<div class="section-tag">FEATURES</div>
+<h2 class="section-title">Everything you need to scale</h2>
+<p class="section-sub">Built for demanding professionals who need AI that works as hard as they do.</p>
+<div class="feature-grid"><div class="feature-card"><div class="icon">🏢</div><h3>Tenant Screening</h3><p>AI verifies income, credit, and background in minutes</p></div><div class="feature-card"><div class="icon">🔧</div><h3>Maintenance AI</h3><p>Predictive maintenance, vendor coordination</p></div><div class="feature-card"><div class="icon">💰</div><h3>Rent Collection</h3><p>Automated billing and payment processing</p></div><div class="feature-card"><div class="icon">📱</div><h3>Tenant Portal</h3><p>Beautiful app for tenants to pay and request repairs</p></div><div class="feature-card"><div class="icon">📊</div><h3>Financial Analytics</h3><p>Real-time P&L, occupancy, and market data</p></div><div class="feature-card"><div class="icon">🤖</div><h3>AI Concierge</h3><p>Answers tenant questions 24/7 via SMS</p></div></div></div>
+
+<div class="section" id="pricing">
+<div class="section-tag">PRICING</div>
+<h2 class="section-title">Invest in your growth</h2>
+<div class="price-grid">
+        <div class="price-card ">
+            
+            <h3>Starter</h3>
+            <div class="price">$2,000<span>/month</span></div>
+            <ul><li>Up to 50 units</li><li>Tenant screening</li><li>Rent collection</li><li>Basic analytics</li></ul>
+            <a href="https://t.me/AutoMarketing2209Bot" class="price-btn outline">Get Started</a>
+        </div>
+        <div class="price-card featured">
+            <div class="badge">MOST POPULAR</div>
+            <h3>Growth</h3>
+            <div class="price">$5,000<span>/month</span></div>
+            <ul><li>Up to 200 units</li><li>Everything in Starter</li><li>Maintenance AI</li><li>Tenant portal</li></ul>
+            <a href="https://t.me/AutoMarketing2209Bot" class="price-btn">Get Started</a>
+        </div>
+        <div class="price-card ">
+            
+            <h3>Enterprise</h3>
+            <div class="price">$20,000<span>/month</span></div>
+            <ul><li>Unlimited units</li><li>Everything in Growth</li><li>Custom AI</li><li>API access</li></ul>
+            <a href="https://t.me/AutoMarketing2209Bot" class="price-btn outline">Contact Us</a>
+        </div></div></div>
+
+<div class="cta-section">
+<h2>Ready to transform your business?</h2>
+<p>Book a private demo with our team.</p>
+<a href="https://t.me/AutoMarketing2209Bot" class="hero-cta">Book Demo →</a>
+</div>
+
+<footer>ManageAI © 2026 — NEXUS AI Division</footer>
+</body></html>
